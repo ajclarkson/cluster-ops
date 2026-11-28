@@ -83,7 +83,7 @@
       "minimumReleaseAge": "3 days"
     },
     {
-      "description": "Home automation pods run Recreate; never automerge, every update waits for the owner",
+      "description": "Home automation pods: never automerge; every update waits for the owner",
       "matchFileNames": [
         "apps/home-assistant.yaml",
         "apps/home-assistant-gitops.yaml",
