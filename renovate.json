@@ -81,6 +81,18 @@
       "automerge": true,
       "schedule": ["every weekend"],
       "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Home automation pods run Recreate; never automerge, every update waits for the owner",
+      "matchFileNames": [
+        "apps/home-assistant.yaml",
+        "apps/home-assistant-gitops.yaml",
+        "apps/mqtt.yaml",
+        "apps/zigbee2mqtt.yaml",
+        "apps/homerun.yaml",
+        "apps/homerun-system-bridge.yaml"
+      ],
+      "automerge": false
     }
   ],
   "rebaseWhen": "behind-base-branch",
