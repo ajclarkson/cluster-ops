@@ -75,11 +75,14 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: git-sync-init
-          image: registry.k8s.io/git-sync/git-sync:v4.7.1
+          image: registry.k8s.io/git-sync/git-sync:v4.8.1
           imagePullPolicy: IfNotPresent
           args:
             - --repo=git@github.com:ajclarkson/homeOS.git
             - --branch=main
+            # git-sync >= v4.8.0 no longer sets safe.directory=* itself (upstream #993); without it git
+            # can reject the volume as "dubious ownership".
+            - --git-config-add=safe.directory:*
             - --root=/git
             - --link=current
             - --ssh-key-file=/etc/git-secret/ssh
@@ -138,11 +141,14 @@ spec:
             limits:
               memory: 64Mi
         - name: git-sync
-          image: registry.k8s.io/git-sync/git-sync:v4.7.1
+          image: registry.k8s.io/git-sync/git-sync:v4.8.1
           imagePullPolicy: IfNotPresent
           args:
             - --repo=git@github.com:ajclarkson/homeOS.git
             - --branch=main
+            # git-sync >= v4.8.0 no longer sets safe.directory=* itself (upstream #993); without it git
+            # can reject the volume as "dubious ownership".
+            - --git-config-add=safe.directory:*
             - --root=/git
             - --link=current
             - --period=60s
